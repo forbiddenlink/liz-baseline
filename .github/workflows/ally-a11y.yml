@@ -1,4 +1,6 @@
 # Accessibility scan via ally (own axe-core a11y tool). Non-blocking/informational.
+# Scans the deployed site. Set the ALLY_URL repo variable to the production URL to turn it on;
+# until then the job is skipped (a fresh template has no built HTML to scan).
 name: Ally A11y Scan
 
 on:
@@ -11,6 +13,7 @@ permissions:
 
 jobs:
   a11y:
+    if: vars.ALLY_URL != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,9 +23,8 @@ jobs:
         continue-on-error: true
         uses: forbiddenlink/ally@1afd91a48a4be51548600a1f3070ebd01ca88240 # main
         with:
-          path: "."
+          url: ${{ vars.ALLY_URL }}
           threshold: "9999"
-          max-files: "500"
           output: ".ally"
       - name: Upload report
         if: always()
@@ -31,4 +33,5 @@ jobs:
           name: ally-a11y-report
           path: ".ally/**"
           if-no-files-found: warn
+          include-hidden-files: true
           retention-days: 7
