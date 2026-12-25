@@ -1,10 +1,10 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { metadata } from "../src/app/layout";
 import NotFound from "../src/app/not-found";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
+import { siteMetadata } from "../src/lib/metadata";
 import { siteUrl } from "../src/lib/site";
 
 afterEach(() => vi.unstubAllEnvs());
@@ -30,9 +30,9 @@ describe("seo defaults", () => {
     expect(sitemap().map((e) => e.url)).toEqual(["https://example.com"]);
   });
 
-  it("layout sets metadataBase and canonical", () => {
-    expect(metadata.metadataBase).toBeInstanceOf(URL);
-    expect(metadata.alternates?.canonical).toBe("/");
+  it("site metadata sets metadataBase and canonical", () => {
+    expect(siteMetadata.metadataBase).toBeInstanceOf(URL);
+    expect(siteMetadata.alternates?.canonical).toBe("/");
   });
 
   it("not-found renders a heading and a way home", () => {
