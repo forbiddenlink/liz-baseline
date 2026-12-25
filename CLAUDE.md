@@ -56,7 +56,7 @@ pnpm dev
 Names from `.env.example` (copy to `.env.local`, or `vercel env pull .env.local`
 for a deployed project); never commit `.env*` except `.env.example`:
 
-`SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`,
+`NEXT_PUBLIC_APP_URL`, `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`,
 `SENTRY_PROJECT`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`,
 `RESEND_API_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_PUBLIC_KEY`,
 `LANGFUSE_BASE_URL`, `DATABASE_URL`, `OTEL_SERVICE_NAME`
@@ -79,6 +79,11 @@ only, never raw schema edits.
 ## After-clone checklist
 
 - `pnpm install`
+- Replace `liz-baseline` in `package.json`, `src/lib/site.ts` (`APP_NAME`),
+  `src/app/page.tsx`, `tests/example.test.ts`, `README.md` and `CLAUDE.md`
+- Set the title and description in `src/lib/metadata.ts`
+- Set `NEXT_PUBLIC_APP_URL` to the production URL on Vercel, or canonical,
+  robots and sitemap URLs point at localhost
 - `vercel env pull .env.local` (or copy from `.env.example`)
 - Set `SENTRY_PROJECT` and `SENTRY_DSN`
 - In the GitHub repo: set `SENTRY_AUTH_TOKEN` (secret) and `SENTRY_ENABLED=true`
