@@ -10,10 +10,10 @@ permissions:
 jobs:
   nextjs:
     name: Shared Next.js CI
-    uses: forbiddenlink/.github/.github/workflows/ci-nextjs.yml@46b72b1ff9b48e441255ef846774a6ebb2ab2f89 # main
+    uses: forbiddenlink/.github/.github/workflows/ci-nextjs.yml@047a599addc9c275aa176783d9cb1ee8be13468e # main
     with:
       node-version: "24"
 
   security:
     name: Shared Security
-    uses: forbiddenlink/.github/.github/workflows/security.yml@46b72b1ff9b48e441255ef846774a6ebb2ab2f89 # main
+    uses: forbiddenlink/.github/.github/workflows/security.yml@047a599addc9c275aa176783d9cb1ee8be13468e # main
